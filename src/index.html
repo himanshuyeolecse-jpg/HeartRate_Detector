@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SIGNAL: The Silent Vault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="vault-canvas"></canvas>
+
+  <!-- Privacy & Consent Gate (Required for Presage Challenge) -->
+  <div id="consent-modal" class="modal">
+    <div class="modal-card">
+      <h1>SIGNAL: The Silent Vault</h1>
+      <p>
+        This interactive game uses your webcam locally via the <strong>Presage SmartSpectra SDK</strong>
+        to read non-medical surface signals (pulse, breathing pace, blink, and speech cues).
+      </p>
+      <ul>
+        <li><strong>Local Processing Only:</strong> No video is recorded, stored, or uploaded.</li>
+        <li><strong>Zero Medical Claims:</strong> Built strictly for entertainment and gameplay.</li>
+        <li><strong>Session Reset:</strong> Closing the window immediately discards all numeric signals.</li>
+      </ul>
+      <button id="btn-accept-consent">Grant Camera Access &amp; Enter Vault</button>
+    </div>
+  </div>
+
+  <!-- Minimal HUD -->
+  <div class="hud">
+    <div class="metrics">
+      <span id="hud-bpm">-- BPM</span>
+      <canvas id="pulse-wave" width="220" height="34"></canvas>
+      <span id="hud-breath">-- BR/m</span>
+    </div>
+    <div class="suspicion-wrap">
+      <label>SUSPICION LEVEL</label>
+      <div class="suspicion-track"><div id="suspicion-fill"></div></div>
+    </div>
+    <div id="interrogator-prompt" class="prompt">Awaiting clearance...</div>
+    <button id="btn-reset" class="btn-reset hidden">Play Again / Reset Session</button>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
